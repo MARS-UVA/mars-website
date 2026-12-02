@@ -1,0 +1,268 @@
+<div class="meeting-calendar" aria-label="Weekly MARS meeting schedule">
+	<div class="calendar-grid">
+		<section class="calendar-day" aria-labelledby="monday">
+			<h3 id="monday">Monday</h3>
+			<article class="calendar-event mechanical">
+				<strong>Mechanical Training</strong>
+				<span>6:30–8:30 PM</span>
+			</article>
+			<article class="calendar-event systems">
+				<strong>Systems</strong>
+				<span>7:30–9:00 PM</span>
+			</article>
+		</section>
+
+		<section class="calendar-day" aria-labelledby="tuesday">
+			<h3 id="tuesday">Tuesday</h3>
+			<article class="calendar-event electrical">
+				<strong>Electrical</strong>
+				<span>6:00–8:00 PM</span>
+			</article>
+			<article class="calendar-event mechanical">
+				<strong>Mechanical Competition</strong>
+				<span>6:30–8:30 PM</span>
+			</article>
+		</section>
+
+		<section class="calendar-day" aria-labelledby="wednesday">
+			<h3 id="wednesday">Wednesday</h3>
+			<article class="calendar-event software">
+				<strong>Software</strong>
+				<span>5:00–7:00 PM</span>
+			</article>
+			<article class="calendar-event operations">
+				<strong>Operations</strong>
+				<span>7:00–8:00 PM</span>
+			</article>
+		</section>
+
+		<section class="calendar-day" aria-labelledby="thursday">
+			<h3 id="thursday">Thursday</h3>
+			<article class="calendar-event systems">
+				<strong>Systems</strong>
+				<span>7:00–8:30 PM</span>
+			</article>
+		</section>
+
+		<section class="calendar-day" aria-labelledby="friday">
+			<h3 id="friday">Friday</h3>
+			<article class="calendar-event electrical">
+				<strong>Electrical</strong>
+				<span>4:30–6:30 PM</span>
+			</article>
+			<article class="calendar-event software">
+				<strong>Software</strong>
+				<span>4:00–6:00 PM</span>
+			</article>
+			<article class="calendar-event mechanical">
+				<strong>Mechanical Competition</strong>
+				<span>5:00–7:00 PM</span>
+			</article>
+			<article class="calendar-event science">
+				<strong>Science</strong>
+				<span>5:00–7:00 PM</span>
+			</article>
+		</section>
+
+		<section class="calendar-day calendar-day-empty" aria-labelledby="saturday">
+			<h3 id="saturday">Saturday</h3>
+			<p>No meetings</p>
+		</section>
+
+		<section class="calendar-day" aria-labelledby="sunday">
+			<h3 id="sunday">Sunday</h3>
+			<article class="calendar-event general">
+				<strong>General Body Meeting</strong>
+				<span>1:00–4:00 PM</span>
+			</article>
+		</section>
+	</div>
+</div>
+
+<style>
+	.meeting-calendar {
+		margin: 16px auto 20px;
+		text-align: left;
+	}
+
+	.calendar-grid {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		align-items: stretch;
+		overflow: hidden;
+		border: 1px solid #dbe3ef;
+		border-radius: 12px;
+		background: #ffffff;
+		
+		box-shadow: 0 8px 24px rgba(17, 35, 65, 0.07);
+	}
+
+	.calendar-day {
+		min-width: 0;
+		min-height: 280px;
+		padding: 14px 8px;
+		border-right: 1px solid #e6edf5;
+		background: #ffffff;
+	}
+
+	.calendar-day:last-child {
+		border-right: 0;
+	}
+
+	.calendar-day h3 {
+		position: relative;
+		isolation: isolate;
+		margin: -14px 0 12px;
+		padding: 14px 0 10px;
+		text-align: center;
+		font-size: 0.9rem;
+		line-height: 1.12;
+		color: #ffffff;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+
+	.calendar-day h3::before {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		right: -8px;
+		bottom: 0;
+		left: -8px;
+		background: #232d4b;
+		content: "";
+	}
+
+	.calendar-day-empty p {
+		margin: 24px 4px;
+		text-align: center;
+		font-size: 0.78rem;
+		color: #94a3b8;
+	}
+
+	.calendar-event {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin-bottom: 8px;
+		padding: 9px 8px;
+		border-radius: 8px;
+		border-left: 4px solid #232d4b;
+		color: #1e293b;
+	}
+
+	.calendar-event strong {
+		font-size: 0.78rem;
+		line-height: 1.25;
+	}
+
+	.calendar-event span {
+		font-size: 0.72rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.general {
+		background: #fff2e6;
+		border-left-color: #e57200;
+		color: #9a4a00;
+	}
+
+	.mechanical {
+		background: #f1ecfa;
+		border-left-color: #9b81cf;
+		color: #59418a;
+	}
+
+	.software {
+		background: #f9eaf1;
+		border-left-color: #ad1457;
+		color: #7d103f;
+	}
+
+	.electrical {
+		background: #eaf7ef;
+		border-left-color: #66ca93;
+		color: #28784b;
+	}
+
+	.systems {
+		background: #fff3df;
+		border-left-color: #c27c0e;
+		color: #81510a;
+	}
+
+	.science {
+		background: #e8f7f7;
+		border-left-color: #1da1a7;
+		color: #126d71;
+	}
+
+	.operations {
+		background: #edf2ff;
+		border-left-color: #628df8;
+		color: #365bb5;
+	}
+
+	@media (max-width: 1100px) {
+		.calendar-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.calendar-day {
+			min-height: 220px;
+			border-bottom: 1px solid #e6edf5;
+		}
+
+		.calendar-day:nth-child(4) {
+			border-right: 0;
+		}
+
+		.calendar-day:nth-last-child(-n + 3) {
+			border-bottom: 0;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.calendar-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.calendar-day {
+			min-height: 200px;
+		}
+
+		.calendar-day:nth-child(4) {
+			border-right: 1px solid #e6edf5;
+		}
+
+		.calendar-day:nth-child(2n) {
+			border-right: 0;
+		}
+
+		.calendar-day:nth-last-child(-n + 3) {
+			border-bottom: 1px solid #e6edf5;
+		}
+
+		.calendar-day:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.calendar-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.calendar-day,
+		.calendar-day:nth-child(2n),
+		.calendar-day:nth-child(4) {
+			min-height: 0;
+			border-right: 0;
+			border-bottom: 1px solid #e6edf5;
+		}
+
+		.calendar-day:last-child {
+			border-bottom: 0;
+		}
+	}
+</style>

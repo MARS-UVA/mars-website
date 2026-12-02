@@ -4,6 +4,7 @@ import Main from "../components/Main.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import InfoSection from "../components/InfoSection.astro";
+import CompetitionCard from "../components/CompetitionCard.astro";
 import InfoTabs from "../components/InfoTabs.astro";
 import meatballImage from "../assets/images/Meatball2026.jpg";
 import arenaImage from "../assets/images/LunaboticsArena2026.png";
@@ -23,6 +24,7 @@ import Modal from "../components/Modal.astro";
 import marsLogo from "../assets/images/MARSLogo.png";
 import ActionSection from "../components/ActionSection.astro";
 import PhotoGallery from "../components/PhotoGallery.astro";
+import MeetingCalendar from "../components/MeetingCalendar.astro";
 
 const allPosts = await getCollection("blog");
 const latestPost = allPosts
@@ -139,8 +141,12 @@ const latestPost = allPosts
 		<InfoSection center={true} class="title">
 			<h2>What We Do</h2>
 		</InfoSection>	
-		<InfoSection imageSrc={arenaImage.src} imagePosition="right">
-			<h2>Lunabotics Challenge</h2>
+		<section class="competition-grid">
+			<CompetitionCard
+				imageSrc={arenaImage.src}
+				imageAlt="Lunabotics competition arena"
+			>
+				<h2>Lunabotics Challenge</h2>
 				<p>
 					An annual challenge for ~60 universities to design and build
 					autonomous rovers for lunar tasks supporting NASA's Artemis
@@ -167,9 +173,12 @@ const latestPost = allPosts
 						excavation devices for Moon or Mars deployment.
 					</li>
 				</ul>
-		</InfoSection>
-		<InfoSection imageSrc={urcImage.src} imagePosition="left">
-			<h2>University Rover Challenge (URC)</h2>
+			</CompetitionCard>
+			<CompetitionCard
+				imageSrc={urcImage.src}
+				imageAlt="Rover used in the University Rover Challenge"
+			>
+				<h2>University Rover Challenge (URC)</h2>
 				<p>
 					An annual challenge for 36 universities to design and build
 					autonomous Mars rovers to support astronauts who will
@@ -194,7 +203,8 @@ const latestPost = allPosts
 						<strong>Our Goal:</strong> Qualify and score points in all four missions.
 					</li>
 				</ul>
-		</InfoSection>		
+			</CompetitionCard>
+		</section>
 		<!--<InfoTabs
 			ariaLabel="Competitions"
 			tabs={[
@@ -278,108 +288,8 @@ const latestPost = allPosts
 					>mars_contact@virginia.edu</a
 				> or attend a meeting.
 			</p>
-
-			<div class="meeting-grid">
-				<!-- General Body Meeting - Full Width Hero Card -->
-				<div class="meeting-card gbm-card">
-					<div class="card-header">
-						<h3>General Body Meetings</h3>
-					</div>
-					<div class="time-slot gbm-time">
-						<span class="day">Sundays</span>
-						<span class="hours">1:00–4:00 PM</span>
-					</div>
-				</div>
-
-				<!-- Mechanical -->
-				<div class="meeting-card" style="border-top-color: #9b81cf;">
-					<h3>Mechanical</h3>
-					<div class="subteam-group">
-						<span class="subteam-title">Training Team</span>
-						<div class="time-slot">
-							<span class="day">Mondays</span>
-							<span class="hours">5:30–7:30 PM</span>
-						</div>
-					</div>
-					<div class="subteam-group">
-						<span class="subteam-title">Competition Team</span>
-						<div class="time-slot">
-							<span class="day">Tuesdays</span>
-							<span class="hours">6:30–8:30 PM</span>
-						</div>
-						<div class="time-slot">
-							<span class="day">Fridays</span>
-							<span class="hours">5:00–7:00 PM</span>
-						</div>
-					</div>
-				</div>
-
-				<!-- Software -->
-				<div class="meeting-card" style="border-top-color: #ad1457;">
-					<h3 id="software">Software</h3>
-					<div class="time-slot">
-						<span class="day">Wednesdays</span>
-						<span class="hours">5:00–7:00 PM</span>
-					</div>
-					<div class="time-slot">
-						<span class="day">Fridays</span>
-						<span class="hours">4:00–6:00 PM</span>
-					</div>
-				</div>
-				
-				<script>
-					const superintelligencemode = Math.random() < 1 / 50; // 2% chance for superintelligenceteam
-					const superintelligenceteam = document.getElementById("software");
-
-					if (superintelligencemode && superintelligenceteam) {
-						superintelligenceteam.textContent = "SuperIntelligence";
-					};
-				</script>
-
-				<!-- Electrical -->
-				<div class="meeting-card" style="border-top-color: #66ca93;">
-					<h3>Electrical</h3>
-					<div class="time-slot">
-						<span class="day">Tuesdays</span>
-						<span class="hours">6:00–8:00 PM</span>
-					</div>
-					<div class="time-slot">
-						<span class="day">Fridays</span>
-						<span class="hours">4:30–6:30 PM</span>
-					</div>
-				</div>
-
-				<!-- Systems -->
-				<div class="meeting-card" style="border-top-color: #c27c0e;">
-					<h3>Systems</h3>
-					<div class="time-slot">
-						<span class="day">Mondays</span>
-						<span class="hours">7:30–9:00 PM</span>
-					</div>
-					<div class="time-slot">
-						<span class="day">Thursdays</span>
-						<span class="hours">7:00–8:30 PM</span>
-					</div>
-				</div>
-
-				<!-- Science -->
-				<div class="meeting-card" style="border-top-color: #1da1a7;">
-					<h3>Science</h3>
-					<div class="time-slot">
-						<span class="day">Fridays</span>
-						<span class="hours">5:00–7:00 PM</span>
-					</div>
-				</div>
-
-				<!-- Operations -->
-				<div class="meeting-card" style="border-top-color: #628df8;">
-					<h3>Operations</h3>
-					<div class="time-slot">
-						<span class="day">Wednesdays</span>
-						<span class="hours">7:00–8:00 PM</span>
-					</div>
-				</div>
-			</div>
+			
+			<MeetingCalendar />
 		</InfoSection>
 		<!-- <InfoSection center={true}>
 			<div class="row">
@@ -413,12 +323,12 @@ const latestPost = allPosts
 			<h2>Team Gallery</h2>
 			<PhotoGallery folder="gallery" width="800px" height="560px">
 				<div class="instagram-frame">
-					<script type="text/javascript" src="https://www.juicer.io/embed/my-feed-0975d288-dc97-4c5a-a962-b831b74cf567/embed-code.js" async defer></script>
-					<!-- <InstagramFeed /> -->
+					<!--<script type="text/javascript" src="https://www.juicer.io/embed/my-feed-0975d288-dc97-4c5a-a962-b831b74cf567/embed-code.js" async defer></script> -->
+					<InstagramFeed />
 				</div>
 			</PhotoGallery>
 		</InfoSection>
-		<script>
+		<!-- <script>
 			const frame = document.querySelector<HTMLElement>(".instagram-frame");
 			if (frame) {
 				const initialScrollOffset = window.matchMedia(
@@ -449,7 +359,7 @@ const latestPost = allPosts
 					}, 100);
 				}
 			}
-		</script>
+		</script> -->
 
 		<InfoSection center={true}>
 			<h2>Connect with MARS</h2>
@@ -512,6 +422,35 @@ const latestPost = allPosts
 	</Main>
 
 	<style>
+		.competition-grid {
+			position: relative;
+			isolation: isolate;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: stretch;
+			gap: clamp(20px, 3vw, 36px);
+			width: 100%;
+			padding: clamp(12px, 2vw, 20px) clamp(20px, 4vw, 56px) 50px;
+		}
+
+		.competition-grid::before {
+			position: absolute;
+			z-index: -1;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			width: 100vw;
+			transform: translateX(-50%);
+			background: #f3f7fc;
+			content: "";
+		}
+
+		@media (max-width: 800px) {
+			.competition-grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+		
 		.instagram-frame {
 			flex: 0 1 380px;
 			width: 420px;
@@ -570,116 +509,9 @@ const latestPost = allPosts
 			object-fit: contain;
 		}
 
-		.meeting-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-			gap: 20px;
-			margin: 36px auto 20px;
-			text-align: left;
-		}
-
-		.meeting-card {
-			display: flex;
-			flex-direction: column;
-			gap: 12px;
-			padding: 22px 24px;
-			background: #ffffff;
-			border: 1px solid #e2e8f0;
-			border-top: 4px solid #232d4b; /* UVA Navy accent */
-			border-radius: 12px;
-			box-shadow: 0 4px 16px rgba(17, 35, 65, 0.05);
-			transition:
-				transform 0.2s ease,
-				box-shadow 0.2s ease;
-		}
-
-		.meeting-card h3 {
-			margin: 0;
-			font-size: 1.25rem;
-			color: #232d4b;
-			font-weight: 700;
-		}
-
-		/* Spotlight GBM Card */
-		.gbm-card {
-			grid-column: 1 / -1;
-			border-top: 4px solid #e57200; /* UVA Orange accent */
-			background: linear-gradient(to right, #fff, #fbfcfe);
-		}
-
-		.gbm-card .card-header {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			flex-wrap: wrap;
-			gap: 8px;
-		}
-
-		.badge {
-			font-size: 0.75rem;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-			background-color: #fff2e6;
-			color: #e57200;
-			padding: 4px 10px;
-			border-radius: 9999px;
-			border: 1px solid #ffd8b3;
-		}
-
-		.gbm-time {
-			font-size: 1.15rem;
-		}
-
-		/* Mechanical Subteam Hierarchy */
-		.subteam-group {
-			display: flex;
-			flex-direction: column;
-			gap: 6px;
-			padding-left: 10px;
-			border-left: 2px solid #edf2f7;
-		}
-
-		.subteam-title {
-			font-size: 0.85rem;
-			font-weight: 600;
-			text-transform: uppercase;
-			letter-spacing: 0.04em;
-			color: #64748b;
-		}
-
-		/* Individual Day & Hour Badges */
-		.time-slot {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 12px;
-			font-size: 0.95rem;
-		}
-
-		.time-slot .day {
-			font-weight: 600;
-			color: #334155;
-		}
-
-		.time-slot .hours {
-			color: #64748b;
-			font-variant-numeric: tabular-nums;
-		}
-
 		@media (max-width: 768px) {
 			.row {
 				gap: 20px;
-			}
-
-			.meeting-grid {
-				grid-template-columns: 1fr;
-			}
-
-			.time-slot {
-				flex-direction: column;
-				align-items: flex-start;
-				gap: 2px;
 			}
 
 			.row img {
