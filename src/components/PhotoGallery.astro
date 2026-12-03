@@ -12,6 +12,7 @@ const {
 	width = "1100px",
 	height = "620px",
 } = Astro.props;
+const aspectRatio = Number.parseFloat(width) / Number.parseFloat(height);
 const folderPath = folder.replace(/^\/+|\/+$/g, "");
 const imageModules = import.meta.glob<{ default: ImageMetadata }>(
 	"../assets/images/**/*.{jpg,jpeg,png,webp}",
@@ -47,7 +48,7 @@ const photos = await Promise.all(
 		<div class="gallery-row">
 			<div
 				class="photo-gallery"
-				style={`--gallery-width: ${width}; --gallery-height: ${height};`}
+				style={`--gallery-width: ${width}; --gallery-height: ${height}; --gallery-aspect-ratio: ${aspectRatio};`}
 			>
 				<div class="gallery" data-gallery>
 					<div class="slides" aria-live="off">
@@ -224,6 +225,12 @@ const photos = await Promise.all(
 			flex-direction: column;
 		}
 
+		.photo-gallery {
+			flex: 0 1 auto;
+			width: 100%;
+			height: auto;
+			aspect-ratio: var(--gallery-aspect-ratio);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
